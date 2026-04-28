@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAP Studio</title>
+<style>
+:root{
+  --bg:#f4f4f4;
+  --fg:#0a0a0a;
+  --muted:#777;
+  --accent:#111;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: Helvetica, Arial, sans-serif;
+  background:var(--bg);
+  color:var(--fg);
+  overflow-x:hidden;
+}
+.section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8vw;
+  position:relative;
+}
+.hero{
+  font-size:clamp(2rem,6vw,6rem);
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  max-width:1100px;
+}
+.line{
+  overflow:hidden;
+}
+.line span{
+  display:block;
+  transform:translateY(100%);
+}
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:1px;
+  background:#000;
+}
+.service{
+  background:#fff;
+  padding:3rem;
+  position:relative;
+  cursor:pointer;
+  transition:background .3s ease;
+}
+.service:hover{
+  background:#eee;
+}
+.service h3{
+  font-size:1.2rem;
+}
+.service p{
+  position:absolute;
+  bottom:2rem;
+  left:2rem;
+  right:2rem;
+  opacity:0;
+  transform:translateY(20px);
+  transition:.4s;
+  font-size:.9rem;
+}
+.service.active p{
+  opacity:1;
+  transform:translateY(0);
+}
+.about{
+  font-size:clamp(1.2rem,2.5vw,2rem);
+  max-width:900px;
+  line-height:1.5;
+}
+.fade-block{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease;
+}
+.fade-block.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.cta{
+  background:#000;
+  color:#fff;
+  text-align:center;
+  flex-direction:column;
+}
+.cta h2{
+  font-size:clamp(2rem,5vw,4rem);
+  margin-bottom:1rem;
+}
+.cta p{
+  color:#aaa;
+  margin-bottom:3rem;
+}
+.cta a{
+  display:inline-block;
+  padding:1rem 2.5rem;
+  border:1px solid #fff;
+  text-decoration:none;
+  color:#fff;
+  transition:.3s;
+}
+.cta a:hover{
+  background:#fff;
+  color:#000;
+}
+.cursor{
+  width:20px;
+  height:20px;
+  border:1px solid #000;
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:transform .1s ease;
+  z-index:999;
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<section class="section">
+  <div class="hero">
+    <div class="line"><span>Find your world.</span></div>
+    <div class="line"><span>Speak to your world.</span></div>
+    <div class="line"><span>Make products to fill that world.</span></div>
+    <div class="line"><span>Allow people to buy into the world you've built.</span></div>
+  </div>
+</section>
+
+<section class="section services">
+  <div class="service"><h3>Atelier</h3><p>Bespoke creative workshop combining traditional craftsmanship with cutting-edge innovation.</p></div>
+  <div class="service"><h3>Brand Maturation</h3><p>Strategic evolution of brand identity and positioning to achieve market dominance.</p></div>
+  <div class="service"><h3>Development</h3><p>Full-spectrum product and concept development from ideation to market launch.</p></div>
+  <div class="service"><h3>Streamlined Production</h3><p>Optimized production workflows that maximize efficiency and creative output.</p></div>
+  <div class="service"><h3>Management</h3><p>Comprehensive project and talent management ensuring seamless execution.</p></div>
+  <div class="service"><h3>Advanced Strategy</h3><p>Data-driven strategic planning with predictive market intelligence.</p></div>
+  <div class="service"><h3>Collection Designs & Build</h3><p>End-to-end collection creation from conceptual design to final production.</p></div>
+  <div class="service"><h3>Sales & Marketing Agenda</h3><p>Integrated sales and marketing roadmaps designed for maximum market penetration.</p></div>
+  <div class="service"><h3>Bridge360</h3><p>Holistic 360-degree brand connectivity across all touchpoints and channels.</p></div>
+</section>
+
+<section class="section">
+  <div class="about">
+    <div class="fade-block">CAP Studio is a multidisciplinary international agency headquartered in Miami, developing and implementing cross-cultural strategies with partners worldwide.</div>
+    <br><br>
+    <div class="fade-block">Operating as a 360° creative intelligence hub, we employ a free-form methodology that delivers dedicated, tailor-made support, strategic direction, and comprehensive assistance.</div>
+    <br><br>
+    <div class="fade-block">Our global network forms the foundation for deep counter-culture understanding, providing clients with an influential platform for personal brand architecture, aesthetic evolution, and the elevation of visionary projects.</div>
+  </div>
+</section>
+
+<section class="section cta">
+  <h2>Ready to disappear from the noise?</h2>
+  <p>SERIOUS INQUIRIES ONLY. CONFIDENTIALITY GUARANTEED.</p>
+  <a href="mailto:hello@capstudio.com">Inquire</a>
+</section>
+
+<script>
+// text reveal
+const lines = document.querySelectorAll('.line span');
+lines.forEach((l,i)=>{
+  setTimeout(()=>{
+    l.style.transform='translateY(0)';
+    l.style.transition='1s ease';
+  }, i*300);
+});
+
+// services interaction
+const services = document.querySelectorAll('.service');
+services.forEach(s=>{
+  s.addEventListener('click',()=>{
+    s.classList.toggle('active');
+  });
+});
+
+// scroll animation
+const blocks = document.querySelectorAll('.fade-block');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+});
+blocks.forEach(b=>observer.observe(b));
+
+// cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{
+  cursor.style.top=e.clientY+'px';
+  cursor.style.left=e.clientX+'px';
+});
+</script>
+</body>
+</html>
